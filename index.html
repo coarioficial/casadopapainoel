@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Casa do Papai Noel • Coari Oficial — Fotos na Nuvem</title>
+<meta name="description" content="Suas fotos na Casa do Papai Noel em Coari. Siga o @coarioficial e baixe suas fotos gratuitamente.">
+<style>
+  :root{
+    --bg:#0b1026; --bg2:#141b3d; --card:#1a2150; --card2:#212a63;
+    --gold:#f5c542; --red:#e63950; --green:#2fbf71; --text:#f4f6ff; --muted:#aab3dd;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:radial-gradient(1200px 600px at 50% -10%,#2a3577 0%,var(--bg) 55%) ,var(--bg);
+    color:var(--text);min-height:100dvh;
+  }
+  header{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:16px 18px;max-width:980px;margin:0 auto;
+  }
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .brand .hat{font-size:34px;line-height:1}
+  .brand h1{font-size:19px;line-height:1.2}
+  .brand p{font-size:12.5px;color:var(--muted)}
+  .btn{
+    appearance:none;border:0;cursor:pointer;border-radius:999px;
+    padding:13px 20px;font-size:15.5px;font-weight:700;
+    background:var(--card2);color:var(--text);transition:transform .08s ease,opacity .15s ease;
+    text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn[disabled]{opacity:.45;cursor:default}
+  .btn-gold{background:linear-gradient(180deg,#ffd968,var(--gold));color:#3a2a00}
+  .btn-red{background:linear-gradient(180deg,#f0516b,var(--red));color:#fff}
+  .btn-ghost{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);font-weight:600}
+  .btn-small{padding:9px 14px;font-size:13.5px}
+  main{max-width:980px;margin:0 auto;padding:8px 18px 48px}
+  .card{
+    background:linear-gradient(180deg,var(--card2),var(--card));
+    border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);
+    padding:26px 22px;box-shadow:0 18px 40px rgba(0,0,0,.35);
+  }
+  .locked{text-align:center;max-width:560px;margin:26px auto 0}
+  .locked .big{font-size:56px;line-height:1;margin-bottom:10px}
+  .locked h2{font-size:26px;margin-bottom:10px}
+  .locked p{color:var(--muted);line-height:1.55;font-size:15.5px}
+  .steps{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:20px 0 24px}
+  .step{
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+    padding:8px 13px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--muted);
+  }
+  .step b{color:var(--gold)}
+  .locked .btn{width:100%;margin-top:10px;padding:16px 20px;font-size:16.5px}
+  .hint{margin-top:14px;font-size:13px;color:var(--muted)}
+  .toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0 16px}
+  .toolbar h2{font-size:22px}
+  .count{color:var(--muted);font-size:14px}
+  .search{
+    width:100%;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.16);
+    background:rgba(255,255,255,.06);color:var(--text);font-size:16px;outline:none;margin-bottom:16px;
+  }
+  .search::placeholder{color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+  @media (max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:12px}}
+  .photo{background:var(--card);border:1px solid rgba(255,255,255,.1);border-radius:16px;overflow:hidden}
+  .photo img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#0e1433}
+  .photo .meta{padding:12px 14px 14px}
+  .photo .label{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .photo .sub{color:var(--muted);font-size:12.5px;margin:3px 0 11px}
+  .photo .btn{width:100%}
+  .empty{text-align:center;color:var(--muted);padding:44px 18px;line-height:1.6}
+  .empty .big{font-size:44px;margin-bottom:8px}
+  .hidden{display:none!important}
+  .modal-wrap{
+    position:fixed;inset:0;background:rgba(4,6,20,.72);backdrop-filter:blur(3px);
+    display:flex;align-items:center;justify-content:center;padding:18px;z-index:50;
+  }
+  .modal{width:100%;max-width:440px}
+  .modal h3{font-size:20px;margin-bottom:8px}
+  .modal p{color:var(--muted);font-size:14.5px;line-height:1.55;margin-bottom:16px}
+  .field{width:100%;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.16);
+    background:rgba(255,255,255,.06);color:var(--text);font-size:16px;outline:none;margin-bottom:12px}
+  .field::placeholder{color:var(--muted)}
+  .row{display:flex;gap:10px}
+  .row .btn{flex:1}
+  .error{color:#ff8fa3;font-size:14px;min-height:20px;margin-bottom:8px}
+  .panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0 16px}
+  .badge{display:inline-flex;align-items:center;gap:7px;background:rgba(47,191,113,.16);color:#7be7ae;
+    border:1px solid rgba(47,191,113,.4);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700}
+  .badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
+  .tabs{display:flex;gap:8px;margin-bottom:16px}
+  .tab{flex:1}
+  .tab.active{background:linear-gradient(180deg,#ffd968,var(--gold));color:#3a2a00}
+  label.lbl{display:block;font-size:13.5px;font-weight:700;color:var(--muted);margin:14px 0 7px}
+  #preview{width:100%;border-radius:14px;display:none;margin-top:12px}
+  .toast{
+    position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);
+    background:#10173d;border:1px solid rgba(255,255,255,.2);color:var(--text);
+    padding:13px 18px;border-radius:999px;font-size:14.5px;font-weight:600;
+    opacity:0;pointer-events:none;transition:all .25s ease;z-index:60;max-width:92vw;text-align:center;
+    box-shadow:0 14px 34px rgba(0,0,0,.45);
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:0 18px 30px;line-height:1.6}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="hat">🎅</div>
+    <div>
+      <h1>Casa do Papai Noel</h1>
+      <p>Coari Oficial • Fotos na Nuvem</p>
+    </div>
+  </div>
+  <button class="btn btn-ghost btn-small" id="btn-team" type="button">Equipe / Drive</button>
+</header>
+
+<main>
+  <!-- Tela travada / confirmação -->
+  <section id="screen-locked" class="card locked">
+    <div class="big">🎄</div>
+    <h2>Suas fotos na Casa do Papai Noel</h2>
+    <p>A galeria está protegida. Siga o perfil oficial para liberar e baixar suas fotos gratuitamente.</p>
+    <div class="steps">
+      <span class="step"><b>1.</b> Seguir no Instagram</span>
+      <span class="step"><b>2.</b> Voltar para cá</span>
+      <span class="step"><b>3.</b> Baixar suas fotos</span>
+    </div>
+    <button class="btn btn-red" id="btn-follow" type="button">Seguir @coarioficial agora</button>
+    <button class="btn btn-gold hidden" id="btn-confirm" type="button">Já segui @coarioficial! Liberar Fotos</button>
+    <p class="hint" id="locked-hint">Ao voltar do Instagram, a galeria abre sozinha. 🎁</p>
+  </section>
+
+  <!-- Galeria -->
+  <section id="screen-gallery" class="hidden">
+    <div class="toolbar">
+      <div>
+        <h2>Galeria de fotos 📸</h2>
+        <div class="count" id="gallery-count">Carregando fotos…</div>
+      </div>
+      <button class="btn btn-ghost btn-small" id="btn-refresh" type="button">↻ Atualizar Drive</button>
+    </div>
+    <input class="search" id="search" type="search" placeholder="Buscar pelo seu nome ou código da foto…" autocomplete="off">
+    <div class="grid" id="grid"></div>
+    <div class="empty hidden" id="empty">
+      <div class="big">🎁</div>
+      Nenhuma foto encontrada por aqui ainda.<br>
+      Se você acabou de tirar sua foto, aguarde alguns instantes e toque em “Atualizar Drive”.
+    </div>
+  </section>
+
+  <!-- Painel da equipe -->
+  <section id="screen-team" class="hidden">
+    <div class="panel-head">
+      <div>
+        <h2 style="font-size:22px">Área da equipe</h2>
+        <div class="count">Casa do Papai Noel • Coari Oficial</div>
+      </div>
+      <span class="badge" id="drive-badge">Google Drive Conectado</span>
+    </div>
+    <div class="tabs">
+      <button class="btn btn-ghost tab active" id="tab-upload" type="button">Fotógrafo (Subir Foto)</button>
+      <button class="btn btn-ghost tab" id="tab-config" type="button">Google Drive &amp; Config</button>
+    </div>
+
+    <div class="card" id="pane-upload">
+      <label class="lbl" for="visitor-name">Nome do visitante (opcional)</label>
+      <input class="field" id="visitor-name" type="text" placeholder="Ex.: Família Silva" autocomplete="off">
+      <label class="lbl" for="photo-file">Foto</label>
+      <input class="field" id="photo-file" type="file" accept="image/*">
+      <img id="preview" alt="Prévia da foto">
+      <div class="error" id="upload-error"></div>
+      <button class="btn btn-gold" id="btn-upload" type="button" style="width:100%;padding:16px">Salvar no Google Drive</button>
+      <p class="hint">A foto entra direto na pasta e aparece sozinha na galeria do visitante.</p>
+    </div>
+
+    <div class="card hidden" id="pane-config">
+      <p style="color:var(--muted);line-height:1.6;font-size:14.5px">
+        A conexão com a pasta de fotos do Google Drive já está configurada nesta página.
+        Use o botão abaixo para testar a listagem agora.
+      </p>
+      <div style="height:14px"></div>
+      <button class="btn btn-ghost" id="btn-test" type="button" style="width:100%;padding:15px">Testar / Listar</button>
+      <p class="hint" id="config-status"></p>
+    </div>
+
+    <div style="height:16px"></div>
+    <button class="btn btn-ghost" id="btn-back" type="button" style="width:100%;padding:15px">Voltar ao Visitante</button>
+  </section>
+</main>
+
+<footer>
+  Prefeitura de Coari • Secretaria de Comunicação<br>
+  Siga <b>@coarioficial</b> no Instagram 💙
+</footer>
+
+<!-- Modal de senha da equipe -->
+<div class="modal-wrap hidden" id="password-modal">
+  <div class="card modal">
+    <h3>Área da equipe 🔒</h3>
+    <p>Digite a senha da equipe para abrir o painel e subir fotos.</p>
+    <input class="field" id="team-password" type="password" placeholder="Senha da equipe" autocomplete="current-password">
+    <div class="error" id="password-error"></div>
+    <div class="row">
+      <button class="btn btn-ghost" id="btn-pass-cancel" type="button">Cancelar</button>
+      <button class="btn btn-gold" id="btn-pass-enter" type="button">Entrar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var DRIVE_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyfD4PSfgLWXIEds3_7QztHm6hAxc8BdI9anV7Wv9ihrNmmfVMd4b1hrXivLtZJTMYV/exec";
+  var IG_HANDLE = "coarioficial";
+  var EQUIPE_SENHA_HASH = "25c414120a830dd7ce69d09190b98b9ae54a26f1f37908accf4c0d9dcc3fad32";
+  var KEY_UNLOCKED = "coari_galeria_liberada";
+  var KEY_PENDING = "coari_aguardando_volta_instagram";
+
+  var photos = [];
+  var unlocked = false;
+  var teamOpen = false;
+  var pendingDataUrl = null;
+  var toastTimer = null;
+
+  function $(id){ return document.getElementById(id); }
+
+  function toast(msg){
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3600);
+  }
+
+  function showScreen(name){
+    $("screen-locked").classList.toggle("hidden", name !== "locked");
+    $("screen-gallery").classList.toggle("hidden", name !== "gallery");
+    $("screen-team").classList.toggle("hidden", name !== "team");
+    teamOpen = (name === "team");
+  }
+
+  function visitorScreen(){
+    showScreen(unlocked ? "gallery" : "locked");
+  }
+
+  /* ---------- Portão do visitante ---------- */
+
+  function unlockGallery(auto){
+    unlocked = true;
+    try{ localStorage.setItem(KEY_UNLOCKED, "1"); }catch(e){}
+    try{ localStorage.removeItem(KEY_PENDING); }catch(e){}
+    if(!teamOpen){
+      showScreen("gallery");
+      renderGallery();
+    }
+    if(auto) toast("Galeria liberada! Boas festas 🎄");
+  }
+
+  function checkPendingReturn(){
+    var pending = null;
+    try{ pending = localStorage.getItem(KEY_PENDING); }catch(e){}
+    if(pending && !unlocked){
+      var when = parseInt(pending, 10) || 0;
+      // Só libera automaticamente se a pessoa realmente saiu para o Instagram
+      // e voltou (alguns segundos depois do toque).
+      if(Date.now() - when > 2500){
+        unlockGallery(true);
+      }
+    }
+  }
+
+  $("btn-follow").addEventListener("click", function(){
+    try{ localStorage.setItem(KEY_PENDING, String(Date.now())); }catch(e){}
+    window.open("https://www.instagram.com/" + encodeURIComponent(IG_HANDLE) + "/", "_blank", "noopener,noreferrer");
+    $("btn-confirm").classList.remove("hidden");
+    $("locked-hint").textContent = "Depois de seguir, volte para esta aba — a galeria abre sozinha. Se não abrir, toque no botão dourado acima.";
+  });
+
+  $("btn-confirm").addEventListener("click", function(){
+    unlockGallery(false);
+    toast("Galeria liberada! Boas festas 🎄");
+  });
+
+  document.addEventListener("visibilitychange", function(){
+    if(document.visibilityState === "visible") checkPendingReturn();
+  });
+  window.addEventListener("focus", checkPendingReturn);
+  window.addEventListener("pageshow", checkPendingReturn);
+
+  /* ---------- Galeria / Drive ---------- */
+
+  function syncPhotosFromDrive(showToast){
+    return fetch(DRIVE_WEB_APP_URL + "?action=list", { method: "GET" })
+      .then(function(r){ return r.json(); })
+      .then(function(data){
+        if(data && data.ok && Array.isArray(data.photos)){
+          photos = data.photos;
+          renderGallery();
+          if(showToast) toast(photos.length + " foto(s) sincronizada(s) do Google Drive!");
+          return photos.length;
+        }
+        throw new Error((data && data.error) || "Resposta inesperada do Drive.");
+      })
+      .catch(function(err){
+        if(showToast) toast("Não consegui atualizar agora. Tente de novo em instantes.");
+        throw err;
+      });
+  }
+
+  function renderGallery(){
+    var q = ($("search").value || "").trim().toLowerCase();
+    var list = photos.filter(function(p){
+      if(!q) return true;
+      return ((p.label || "") + " " + (p.code || "")).toLowerCase().indexOf(q) !== -1;
+    });
+    $("gallery-count").textContent = photos.length + " foto(s) no total";
+    var grid = $("grid");
+    grid.innerHTML = "";
+    list.forEach(function(p){
+      var card = document.createElement("div");
+      card.className = "photo";
+      var img = document.createElement("img");
+      img.src = p.src;
+      img.alt = p.label || "Foto da Casa do Papai Noel";
+      img.loading = "lazy";
+      var meta = document.createElement("div");
+      meta.className = "meta";
+      var label = document.createElement("div");
+      label.className = "label";
+      label.textContent = p.label || "Foto";
+      var sub = document.createElement("div");
+      sub.className = "sub";
+      sub.textContent = (p.code || "") + (p.createdAt ? " • " + p.createdAt : "");
+      var btn = document.createElement("button");
+      btn.className = "btn btn-gold btn-small";
+      btn.type = "button";
+      btn.textContent = "⬇ Baixar foto";
+      btn.addEventListener("click", function(){
+        if(p.downloadUrl) window.open(p.downloadUrl, "_blank", "noopener,noreferrer");
+      });
+      meta.appendChild(label);
+      meta.appendChild(sub);
+      meta.appendChild(btn);
+      card.appendChild(img);
+      card.appendChild(meta);
+      grid.appendChild(card);
+    });
+    $("empty").classList.toggle("hidden", list.length > 0);
+  }
+
+  $("search").addEventListener("input", renderGallery);
+  $("btn-refresh").addEventListener("click", function(){
+    syncPhotosFromDrive(true).catch(function(){});
+  });
+
+  /* ---------- Painel da equipe ---------- */
+
+  function sha256Hex(text){
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(function(buf){
+      return Array.prototype.map.call(new Uint8Array(buf), function(b){
+        return ("0" + b.toString(16)).slice(-2);
+      }).join("");
+    });
+  }
+
+  function teamUnlocked(){
+    try{ return sessionStorage.getItem("coari_equipe_ok") === "1"; }catch(e){ return false; }
+  }
+
+  $("btn-team").addEventListener("click", function(){
+    if(teamOpen){ visitorScreen(); return; }
+    if(teamUnlocked()){ showScreen("team"); return; }
+    $("password-error").textContent = "";
+    $("team-password").value = "";
+    $("password-modal").classList.remove("hidden");
+    setTimeout(function(){ $("team-password").focus(); }, 60);
+  });
+
+  function closePasswordModal(){
+    $("password-modal").classList.add("hidden");
+  }
+
+  $("btn-pass-cancel").addEventListener("click", closePasswordModal);
+
+  function tryTeamPassword(){
+    var value = $("team-password").value || "";
+    sha256Hex(value).then(function(hash){
+      if(hash === EQUIPE_SENHA_HASH){
+        try{ sessionStorage.setItem("coari_equipe_ok", "1"); }catch(e){}
+        closePasswordModal();
+        showScreen("team");
+      }else{
+        $("password-error").textContent = "Senha incorreta.";
+      }
+    });
+  }
+  $("btn-pass-enter").addEventListener("click", tryTeamPassword);
+  $("team-password").addEventListener("keydown", function(ev){
+    if(ev.key === "Enter") tryTeamPassword();
+  });
+
+  $("btn-back").addEventListener("click", visitorScreen);
+
+  $("tab-upload").addEventListener("click", function(){
+    $("tab-upload").classList.add("active");
+    $("tab-config").classList.remove("active");
+    $("pane-upload").classList.remove("hidden");
+    $("pane-config").classList.add("hidden");
+  });
+  $("tab-config").addEventListener("click", function(){
+    $("tab-config").classList.add("active");
+    $("tab-upload").classList.remove("active");
+    $("pane-config").classList.remove("hidden");
+    $("pane-upload").classList.add("hidden");
+  });
+
+  $("btn-test").addEventListener("click", function(){
+    $("config-status").textContent = "Testando…";
+    syncPhotosFromDrive(false).then(function(n){
+      $("config-status").textContent = "Drive conectado! " + n + " foto(s) encontrada(s) na pasta do Coari Oficial.";
+    }).catch(function(){
+      $("config-status").textContent = "Não consegui listar agora. Verifique a conexão e tente de novo.";
+    });
+  });
+
+  /* ---------- Upload do fotógrafo ---------- */
+
+  function slugify(text){
+    return (text || "foto")
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-zA-Z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .toLowerCase() || "foto";
+  }
+
+  $("photo-file").addEventListener("change", function(ev){
+    var file = ev.target.files && ev.target.files[0];
+    pendingDataUrl = null;
+    $("preview").style.display = "none";
+    $("upload-error").textContent = "";
+    if(!file) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      var img = new Image();
+      img.onload = function(){
+        var max = 1600;
+        var scale = Math.min(1, max / Math.max(img.width, img.height));
+        var canvas = document.createElement("canvas");
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+        pendingDataUrl = canvas.toDataURL("image/jpeg", 0.92);
+        var prev = $("preview");
+        prev.src = pendingDataUrl;
+        prev.style.display = "block";
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  $("btn-upload").addEventListener("click", function(){
+    var err = $("upload-error");
+    err.textContent = "";
+    if(!pendingDataUrl){
+      err.textContent = "Escolha uma foto primeiro.";
+      return;
+    }
+    var label = ($("visitor-name").value || "").trim() || "Visitante";
+    var code = "COARI-" + Math.floor(1000 + Math.random() * 9000);
+    var btn = $("btn-upload");
+    btn.disabled = true;
+    btn.textContent = "Enviando…";
+    fetch(DRIVE_WEB_APP_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        action: "upload",
+        code: code,
+        label: label,
+        filename: code + "__" + slugify(label) + ".jpg",
+        imageBase64: pendingDataUrl
+      })
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      if(data && data.ok && data.fileId){
+        toast("Foto salva no Google Drive! Código " + code + " 🎉");
+        $("visitor-name").value = "";
+        $("photo-file").value = "";
+        pendingDataUrl = null;
+        $("preview").style.display = "none";
+        syncPhotosFromDrive(false).catch(function(){});
+      }else{
+        err.textContent = (data && data.error) || "Não consegui salvar agora. Tente de novo.";
+      }
+    })
+    .catch(function(){
+      err.textContent = "Falha de conexão ao enviar. Tente de novo.";
+    })
+    .finally(function(){
+      btn.disabled = false;
+      btn.textContent = "Salvar no Google Drive";
+    });
+  });
+
+  /* ---------- Inicialização ---------- */
+
+  try{
+    if(localStorage.getItem(KEY_UNLOCKED) === "1") unlocked = true;
+  }catch(e){}
+
+  visitorScreen();
+  checkPendingReturn();
+
+  // Já entra atualizando o Drive, como se "Atualizar Drive" tivesse sido clicado.
+  setTimeout(function(){
+    syncPhotosFromDrive(true).catch(function(){});
+  }, 300);
+})();
+</script>
+</body>
+</html>
